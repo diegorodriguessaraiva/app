@@ -276,6 +276,7 @@
   .set-row .ic { font-size: 1.1rem; width: 24px; text-align: center; }
   .set-row .val { margin-left: auto; color: var(--label2); font-size: .92rem; }
   .seg-ctl { display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; margin-left: auto; }
+  .seg-ctl[hidden] { display: none; }
   .seg-ctl button { border: none; background: transparent; color: var(--label); font-size: .82rem; font-weight: 600; padding: 5px 12px; border-radius: 7px; }
   .seg-ctl button.on { background: var(--elev); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
 
@@ -644,6 +645,9 @@ const DEFAULT_TERMS = [
     { day: 5, s: '11:00', e: '12:00', code: 'MAT224', kind: 'TUT', room: 'EM 108' }
   ] }
 ];
+// Períodos encerrados: somem da aba Horários, mas as aulas continuam salvas (aparelho e nuvem).
+const HIDDEN_TERMS = ['fall'];
+function visibleTerms() { return terms.filter(t => !HIDDEN_TERMS.includes(t.key)); }
 const TERMS_KEY = 'agenda-terms-v1';
 function newClassId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function seedTerms() {
@@ -675,7 +679,7 @@ function classColor(code) {
   return CLASS_COLORS[(i < 0 ? 0 : i) % CLASS_COLORS.length];
 }
 let terms = loadTerms();
-let currentTerm = terms[0].key;
+let currentTerm = visibleTerms()[0].key;
 let gradeEdit = false;
 let editingClass = null;
 
@@ -937,15 +941,18 @@ function fmtHour(hm) {
 }
 function termForToday() {
   const t = todayStr();
-  const inRange = terms.find(term => term.start && term.end && t >= term.start && t <= term.end);
-  return inRange ? inRange.key : terms[0].key;
+  const shown = visibleTerms();
+  const inRange = shown.find(term => term.start && term.end && t >= term.start && t <= term.end);
+  return inRange ? inRange.key : shown[0].key;
 }
 function renderGrade() {
-  const term = terms.find(t => t.key === currentTerm) || terms[0];
+  const shown = visibleTerms();
+  const term = shown.find(t => t.key === currentTerm) || shown[0];
   document.getElementById('termName').textContent = term.name;
   const fmt = s => { const p = (s || '').split('-'); return p[2] && p[1] ? p[2] + '/' + p[1] : '—'; };
   document.getElementById('termDates').textContent = fmt(term.start) + ' – ' + fmt(term.end);
-  document.getElementById('termSel').innerHTML = terms.map(t =>
+  document.getElementById('termSel').hidden = shown.length < 2;   // um período só: não precisa de seletor
+  document.getElementById('termSel').innerHTML = shown.map(t =>
     `<button data-term="${t.key}" class="${t.key === term.key ? 'on' : ''}">${t.key === 'fall' ? 'Outono' : 'Inverno'}</button>`
   ).join('');
   document.getElementById('gradeEditBtn').textContent = gradeEdit ? 'Concluir' : 'Editar';
