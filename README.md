@@ -33,7 +33,7 @@ Para acessar do celular, publique com o **GitHub Pages** (Settings → Pages →
 
 > **Sobre as notificações:** ative em **Ajustes ⚙️ → Lembretes** e permita as notificações no navegador. Elas disparam de forma confiável enquanto o app está aberto; ao abrir o app, ele também avisa o que passou. Para os lembretes funcionarem melhor no celular, **instale o app na tela de início** (o app já vem com ícone e manifesto para isso). Aviso em segundo plano com o app totalmente fechado depende do sistema e nem sempre é garantido em sites estáticos.
 
-> **Sobre a grade de horários:** cada conta Google tem a sua própria grade. Edite pela aba **Horários → Editar** (adicione suas aulas de Outono e Inverno, com dia, horário e sala). Ela é guardada no aparelho e **sincronizada na nuvem** quando você entra com o Google, então cada conta vê as suas aulas e as rotas no Maps correspondentes. A grade de exemplo (Outono 2026 / Inverno 2027) já vem preenchida para começar — é só editar.
+> **Sobre a grade de horários:** cada conta Google tem a sua própria grade. Edite pela aba **Horários → Editar** (adicione suas aulas de Inverno, com dia, horário e sala). Ela é guardada no aparelho e **sincronizada na nuvem** quando você entra com o Google, então cada conta vê as suas aulas e as rotas no Maps correspondentes. A grade de exemplo (Inverno 2027) já vem preenchida para começar — é só editar.
 
 ## ☁️ Ativar a sincronização entre aparelhos (uma vez só)
 
